@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTO -I Inward Dak - FBR Inland Revenue Service</title>
+
+    <!-- Professional Excel Export Library (SheetJS) -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        :root {
+            --primary-dark: #0f172a;
+            --primary: #1e3a8a;
+            --primary-accent: #2563eb;
+            --blue-glow: #3b82f6;
+            --bg-color: #f0f4f9;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --accent-gold: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 25px;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .dashboard-container {
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        /* Header Layout */
+        header {
+            display: grid;
+            grid-template-columns: 1.2fr 2fr 1fr;
+            align-items: center;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1d4ed8 100%);
+            padding: 22px 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.3);
+            margin-bottom: 25px;
+            color: white;
+            border-bottom: 4px solid var(--accent-gold);
+            gap: 15px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .fbr-text h2 {
+            font-size: 18px;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 0.8px;
+            line-height: 1.2;
+            text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header-center {
+            text-align: center;
+        }
+
+        .stylish-title {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(90deg, #ffffff 0%, #bfdbfe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .stylish-title::after {
+            content: '';
+            display: block;
+            width: 70%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), transparent);
+            margin: 6px auto 0;
+            border-radius: 2px;
+        }
+
+        .header-right {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .header-badge {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            padding: 9px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Cards & Form Container */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+            margin-bottom: 25px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .card-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 15px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            color: var(--primary);
+            font-weight: 800;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card h3::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 18px;
+            background-color: var(--primary-accent);
+            border-radius: 2px;
+        }
+
+        /* Search Controls */
+        .search-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .date-range-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #f8fafc;
+            padding: 6px 12px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+        }
+
+        .date-range-box label {
+            font-size: 11px;
+            font-weight: 800;
+            color: #475569;
+            text-transform: uppercase;
+        }
+
+        .date-range-box input {
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            outline: none;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .search-box {
+            position: relative;
+            min-width: 220px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 38px 10px 14px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 13px;
+            transition: all 0.2s ease-in-out;
+            outline: none;
+            background-color: #f8fafc;
+            color: var(--text-main);
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary-accent);
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        /* Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: #334155;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .form-group input, .form-group select {
+            padding: 11px 15px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 14px;
+            background-color: #f8fafc;
+            transition: all 0.2s ease-in-out;
+            color: var(--text-main);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 11px 24px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            transition: all 0.2s ease-in-out;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-excel {
+            background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+        }
+
+        .btn-excel:hover {
+            background: linear-gradient(135deg, #166534 0%, #15803d 100%);
+        }
+
+        .btn-scan {
+            background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+            color: white;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+        }
+
+        .btn-scan:hover {
+            background: linear-gradient(135deg, #115e59 0%, #0f766e 100%);
+        }
+
+        .btn-secondary {
+            background-color: #64748b;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #475569;
+        }
+
+        /* Table */
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            background: #fff;
+        }
+
+        th, td {
+            padding: 15px 18px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #1e3a8a;
+            color: #ffffff;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.8px;
+            white-space: nowrap;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        tr:hover {
+            background-color: #eff6ff;
+        }
+
+        .badge-inward {
+            background-color: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 13px;
+            display: inline-block;
+            box-shadow: 0 2px 4px rgba(30, 58, 138, 0.05);
+        }
+
+        .text-pending {
+            color: #94a3b8;
+            font-style: italic;
+            font-size: 12px;
+        }
+
+        .btn-sm {
+            padding: 7px 12px;
+            font-size: 12px;
+            border-radius: 8px;
+        }
+
+        .btn-view {
+            background-color: #0284c7;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-view:hover {
+            background-color: #0369a1;
+        }
+
+        .btn-edit {
+            background-color: #f59e0b;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-edit:hover { background-color: #d97706; }
+
+        .btn-delete {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-delete:hover { background-color: #dc2626; }
+
+        .action-btns {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+        }
+
+        .no-records {
+            text-align: center;
+            padding: 35px;
+            color: #94a3b8;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        @media (max-width: 900px) {
+            header {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .header-left, .header-right {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <!-- Header -->
+    <header>
+        <div class="header-left">
+            <div class="fbr-text">
+                <h2><strong>FBR Inland Revenue Service</strong></h2>
+            </div>
+        </div>
+
+        <div class="header-center">
+            <h1 class="stylish-title">RTO -I Inward Dak</h1>
+        </div>
+
+        <div class="header-right">
+            <div class="header-badge" id="currentDateDisplay"></div>
+        </div>
+    </header>
+
+    <!-- Entry Form Card -->
+    <div class="card">
+        <h3 id="formTitle" style="border-bottom: 2px solid #f1f5f9; padding-bottom: 12px; margin-bottom: 22px;">Add New Inward Dak Entry</h3>
+        
+        <form id="dakForm">
+            <input type="hidden" id="editIndex" value="-1">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Inward No. (Auto / Editable)</label>
+                    <input type="text" id="inwardNo" required style="font-weight: 800; text-align: center; color: #1e3a8a;">
+                </div>
+                <div class="form-group">
+                    <label>Dak Ref No. (Optional)</label>
+                    <input type="text" id="dakRefNo" placeholder="e.g. REF/2026/089">
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="dakDate" required onchange="generateInwardNo()">
+                </div>
+                <div class="form-group">
+                    <label>Sender Name / Department (Optional)</label>
+                    <input type="text" id="sender" placeholder="e.g. Ministry of Finance">
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Subject / Description (Optional)</label>
+                    <input type="text" id="subject" placeholder="Brief subject of document">
+                </div>
+                <div class="form-group">
+                    <label>Forward To / Sec Officer (Optional)</label>
+                    <input type="text" id="forwardTo" placeholder="e.g. Director Admin">
+                </div>
+                <div class="form-group">
+                    <label>Scan / Attach Document</label>
+                    <input type="file" id="scanDoc" accept="image/*,application/pdf" style="display: none;">
+                    <button type="button" class="btn btn-scan" id="scanBtn">
+                        📷 Scan / Upload Doc
+                    </button>
+                    <small id="fileNameDisplay" style="color: #0d9488; margin-top: 6px; font-size: 12px; display: block; text-align: center; font-weight: 700;"></small>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary" id="submitBtn">Save Entry</button>
+                <button type="button" class="btn btn-secondary" onclick="resetForm()">Clear Form</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Registered Entries Table Card -->
+    <div class="card">
+        <div class="card-header-flex">
+            <h3>Registered Inward Entries</h3>
+            
+            <div class="search-container">
+                <!-- Professional Excel Export Button -->
+                <button type="button" class="btn btn-excel" onclick="exportToExcel()">
+                    📊 Export Register (Professional Excel)
+                </button>
+            </div>
+        </div>
+
+        <!-- Date Range & Search Filters -->
+        <div class="card-header-flex" style="background: #f8fafc; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0;">
+            <div class="search-container" style="width: 100%; justify-content: space-between;">
+                
+                <!-- Date Range (From - To Calendars) -->
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <div class="date-range-box">
+                        <label>From:</label>
+                        <input type="date" id="fromDate" onchange="filterTable()">
+                    </div>
+                    <div class="date-range-box">
+                        <label>To:</label>
+                        <input type="date" id="toDate" onchange="filterTable()">
+                    </div>
+                </div>
+
+                <!-- Text Search Input -->
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search Inward No, Ref, Sender..." onkeyup="filterTable()">
+                        <span class="search-icon">🔍</span>
+                    </div>
+
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="clearSearchFilters()">Reset Filter</button>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Inward No. ▲</th>
+                        <th>Dak Ref No.</th>
+                        <th>Date</th>
+                        <th>Sender Name / Department</th>
+                        <th>Subject / Description</th>
+                        <th>Forward To / Sec Officer</th>
+                        <th>Document</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Data populated dynamically -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('currentDateDisplay').innerText = new Date().toLocaleDateString('en-US', options);
+    document.getElementById('dakDate').valueAsDate = new Date();
+
+    let dakRecords = JSON.parse(localStorage.getItem('dakRecords_v10')) || [];
+    let attachedFileBase64 = null;
+
+    // Fiscal Year Calculator (1st July to 30th June)
+    function getFiscalYear(dateString) {
+        if (!dateString) return '';
+        const d = new Date(dateString);
+        const year = d.getFullYear();
+        const month = d.getMonth();
+
+        if (month >= 6) { 
+            return `${year}-${year + 1}`;
+        } else { 
+            return `${year - 1}-${year}`;
+        }
+    }
+
+    // Sequentially Last Saved Inward Number (+1) Generator
+    function generateInwardNo() {
+        if (document.getElementById('editIndex').value !== "-1") return; 
+
+        const selectedDate = document.getElementById('dakDate').value;
+        const currentFY = getFiscalYear(selectedDate);
+        const currentFYRecords = dakRecords.filter(rec => getFiscalYear(rec.date) === currentFY);
+
+        if (currentFYRecords.length === 0) {
+            document.getElementById('inwardNo').value = "001";
+            return;
+        }
+
+        // Sub se aakhri save ki gayi entry ka number lia jaye
+        const lastRecord = currentFYRecords[currentFYRecords.length - 1];
+        const lastNo = parseInt(lastRecord.inwardNo, 10);
+
+        if (!isNaN(lastNo)) {
+            const nextNo = lastNo + 1;
+            document.getElementById('inwardNo').value = String(nextNo).padStart(3, '0');
+        } else {
+            document.getElementById('inwardNo').value = "001";
+        }
+    }
+
+    // Trigger file input / scanner
+    document.getElementById('scanBtn').addEventListener('click', function() {
+        document.getElementById('scanDoc').click();
+    });
+
+    // Jab document attach ho to Inward No auto verify/generate ho
+    document.getElementById('scanDoc').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            document.getElementById('fileNameDisplay').innerText = `✓ Attached: ${file.name}`;
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                attachedFileBase64 = event.target.result;
+            };
+            reader.readAsDataURL(file);
+
+            if (!document.getElementById('inwardNo').value) {
+                generateInwardNo();
+            }
+        }
+    });
+
+    // Safe Document Viewer
+    function viewDocument(index) {
+        const record = dakRecords[index];
+        if (!record || !record.fileData) return;
+
+        try {
+            const parts = record.fileData.split(';base64,');
+            if (parts.length < 2) {
+                window.open(record.fileData, '_blank');
+                return;
+            }
+            const contentType = parts[0].split(':')[1];
+            const raw = window.atob(parts[1]);
+            const rawLength = raw.length;
+            const uInt8Array = new Uint8Array(rawLength);
+
+            for (let i = 0; i < rawLength; ++i) {
+                uInt8Array[i] = raw.charCodeAt(i);
+            }
+
+            const blob = new Blob([uInt8Array], { type: contentType });
+            const blobUrl = URL.createObjectURL(blob);
+            window.open(blobUrl, '_blank');
+        } catch (err) {
+            const win = window.open("");
+            if (record.fileData.startsWith('data:image')) {
+                win.document.write(`<img src="${record.fileData}" style="max-width:100%; height:auto;">`);
+            } else {
+                win.document.write(`<iframe src="${record.fileData}" frameborder="0" style="border:0; width:100%; height:100vh;"></iframe>`);
+            }
+        }
+    }
+
+    // High Quality & Professional Excel Generator (.xlsx)
+    function exportToExcel() {
+        if (dakRecords.length === 0) {
+            alert("No records available to export!");
+            return;
+        }
+
+        // Export data sorted by Inward No Ascending
+        const sortedForExcel = [...dakRecords].sort((a, b) => (parseInt(a.inwardNo, 10) || 0) - (parseInt(b.inwardNo, 10) || 0));
+
+        const exportData = sortedForExcel.map(rec => ({
+            "Inward No.": rec.inwardNo,
+            "Dak Ref No.": rec.dakRefNo || 'Unfilled',
+            "Date": rec.date,
+            "Sender Name / Department": rec.sender || 'Unfilled',
+            "Subject / Description": rec.subject || 'Unfilled',
+            "Forward To / Sec Officer": rec.forwardTo || 'Unfilled',
+            "Document Attached": rec.fileData ? "Yes" : "No"
+        }));
+
+        const worksheet = XLSX.utils.json_to_sheet(exportData);
+
+        const columnWidths = [
+            { wch: 14 },
+            { wch: 20 },
+            { wch: 14 },
+            { wch: 32 },
+            { wch: 40 },
+            { wch: 25 },
+            { wch: 18 }
+        ];
+        worksheet['!cols'] = columnWidths;
+
+        const range = XLSX.utils.decode_range(worksheet['!ref']);
+        worksheet['!autofilter'] = { ref: XLSX.utils.encode_range(range) };
+
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, "Inward Register");
+
+        const fileName = `FBR_Inward_Dak_Register_${new Date().toISOString().slice(0, 10)}.xlsx`;
+        XLSX.writeFile(workbook, fileName);
+    }
+
+    // Render registered entries table (Sorted Ascending by Inward No.)
+    function renderTable() {
+        const tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+
+        if (dakRecords.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="8" class="no-records">No inward dak entries found.</td></tr>`;
+            return;
+        }
+
+        // Table Display me Inward No. ko Ascending order (1, 2, 5, 50) me sort kiya gaya hai
+        const sortedDisplayList = dakRecords.map((record, originalIndex) => ({ record, originalIndex }))
+            .sort((a, b) => {
+                const numA = parseInt(a.record.inwardNo, 10) || 0;
+                const numB = parseInt(b.record.inwardNo, 10) || 0;
+                return numA - numB;
+            });
+
+        sortedDisplayList.forEach(({ record, originalIndex }) => {
+            const tr = document.createElement('tr');
+
+            let docCell = '<span style="color: #94a3b8; font-size: 12px; font-weight: 500;">No Document</span>';
+            if (record.fileData) {
+                docCell = `<button type="button" class="btn btn-sm btn-view" onclick="viewDocument(${originalIndex})">View File</button>`;
+            }
+
+            const refText = record.dakRefNo ? `<strong>${record.dakRefNo}</strong>` : `<span class="text-pending">-</span>`;
+            const senderText = record.sender ? record.sender : `<span class="text-pending">-</span>`;
+            const subjectText = record.subject ? record.subject : `<span class="text-pending">Unfilled (Document Attached)</span>`;
+            const forwardText = record.forwardTo ? `<span style="background: #f1f5f9; color: #334155; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; display: inline-block;">${record.forwardTo}</span>` : `<span class="text-pending">-</span>`;
+
+            tr.innerHTML = `
+                <td><span class="badge-inward">${record.inwardNo}</span></td>
+                <td>${refText}</td>
+                <td>${record.date}</td>
+                <td>${senderText}</td>
+                <td>${subjectText}</td>
+                <td>${forwardText}</td>
+                <td>${docCell}</td>
+                <td>
+                    <div class="action-btns">
+                        <button type="button" class="btn btn-sm btn-edit" onclick="editRecord(${originalIndex})">Edit</button>
+                        <button type="button" class="btn btn-sm btn-delete" onclick="deleteRecord(${originalIndex})">Remove</button>
+                    </div>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+        
+        filterTable();
+    }
+
+    // Date Range Filter Function
+    function filterTable() {
+        const textQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+        const fromDateStr = document.getElementById('fromDate').value;
+        const toDateStr = document.getElementById('toDate').value;
+        
+        const fromDate = fromDateStr ? new Date(fromDateStr) : null;
+        const toDate = toDateStr ? new Date(toDateStr) : null;
+
+        const rows = document.querySelectorAll('#tableBody tr');
+
+        rows.forEach(row => {
+            if (row.querySelector('.no-records')) return;
+
+            const rowText = row.innerText.toLowerCase();
+            const rowDateStr = row.children[2] ? row.children[2].innerText : '';
+            const rowDate = rowDateStr ? new Date(rowDateStr) : null;
+
+            const matchesText = textQuery === '' || rowText.includes(textQuery);
+
+            let matchesDate = true;
+            if (rowDate) {
+                if (fromDate && rowDate < fromDate) matchesDate = false;
+                if (toDate && rowDate > toDate) matchesDate = false;
+            }
+
+            if (matchesText && matchesDate) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+
+    function clearSearchFilters() {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('fromDate').value = '';
+        document.getElementById('toDate').value = '';
+        filterTable();
+    }
+
+    // Delete Record Function
+    function deleteRecord(index) {
+        if (confirm("Are you sure you want to remove this entry?")) {
+            dakRecords.splice(index, 1);
+            localStorage.setItem('dakRecords_v10', JSON.stringify(dakRecords));
+            renderTable();
+            resetForm();
+        }
+    }
+
+    // Submit Handler
+    document.getElementById('dakForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const editIndex = parseInt(document.getElementById('editIndex').value);
+        let rawInwardNo = document.getElementById('inwardNo').value.trim();
+        
+        if (!rawInwardNo) {
+            generateInwardNo();
+            rawInwardNo = document.getElementById('inwardNo').value.trim();
+        } else if (!isNaN(rawInwardNo) && rawInwardNo.length < 3) {
+            rawInwardNo = String(rawInwardNo).padStart(3, '0');
+        }
+
+        const dakRefNo = document.getElementById('dakRefNo').value.trim();
+        const date = document.getElementById('dakDate').value;
+        const sender = document.getElementById('sender').value.trim();
+        const subject = document.getElementById('subject').value.trim();
+        const forwardTo = document.getElementById('forwardTo').value.trim();
+
+        if (editIndex === -1) {
+            const newRecord = {
+                inwardNo: rawInwardNo,
+                dakRefNo,
+                date,
+                sender,
+                subject,
+                forwardTo,
+                fileData: attachedFileBase64
+            };
+            dakRecords.push(newRecord);
+        } else {
+            dakRecords[editIndex].inwardNo = rawInwardNo;
+            dakRecords[editIndex].dakRefNo = dakRefNo;
+            dakRecords[editIndex].date = date;
+            dakRecords[editIndex].sender = sender;
+            dakRecords[editIndex].subject = subject;
+            dakRecords[editIndex].forwardTo = forwardTo;
+            if (attachedFileBase64) {
+                dakRecords[editIndex].fileData = attachedFileBase64;
+            }
+        }
+
+        localStorage.setItem('dakRecords_v10', JSON.stringify(dakRecords));
+        renderTable();
+        resetForm();
+    });
+
+    // Edit Function
+    function editRecord(index) {
+        const record = dakRecords[index];
+        document.getElementById('editIndex').value = index;
+        document.getElementById('inwardNo').value = record.inwardNo;
+        document.getElementById('dakRefNo').value = record.dakRefNo || '';
+        document.getElementById('dakDate').value = record.date;
+        document.getElementById('sender').value = record.sender || '';
+        document.getElementById('subject').value = record.subject || '';
+        document.getElementById('forwardTo').value = record.forwardTo || '';
+        
+        attachedFileBase64 = record.fileData;
+        if (record.fileData) {
+            document.getElementById('fileNameDisplay').innerText = '✓ Attached file preserved';
+        } else {
+            document.getElementById('fileNameDisplay').innerText = '';
+        }
+
+        document.getElementById('formTitle').innerText = `Edit Entry No: ${record.inwardNo}`;
+        document.getElementById('submitBtn').innerText = 'Update Entry';
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Reset Form & Auto-Generate Next Number
+    function resetForm() {
+        document.getElementById('dakForm').reset();
+        document.getElementById('scanDoc').value = '';
+        document.getElementById('editIndex').value = -1;
+        document.getElementById('formTitle').innerText = 'Add New Inward Dak Entry';
+        document.getElementById('submitBtn').innerText = 'Save Entry';
+        document.getElementById('dakDate').valueAsDate = new Date();
+        document.getElementById('fileNameDisplay').innerText = '';
+        attachedFileBase64 = null;
+        generateInwardNo();
+    }
+
+    // Initialize Page
+    generateInwardNo();
+    renderTable();
+</script>
+
+</body>
+</html>
